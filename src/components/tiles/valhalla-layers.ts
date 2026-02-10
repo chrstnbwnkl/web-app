@@ -32,26 +32,68 @@ export const VALHALLA_EDGES_LAYER: LayerSpecification = {
   'source-layer': 'edges',
   minzoom: 7,
   maxzoom: 22,
-  filter: ['all'],
+  filter: [
+    'any',
+    [
+      'all',
+      ['has', 'live_speed:fwd'],
+      ['!=', ['get', 'live_speed:fwd'], 254],
+      ['>', ['coalesce', ['get', 'live_speed:fwd:bp1'], 0], 0],
+    ],
+    [
+      'all',
+      ['has', 'live_speed:bwd'],
+      ['!=', ['get', 'live_speed:bwd'], 254],
+      ['>', ['coalesce', ['get', 'live_speed:bwd:bp1'], 0], 0],
+    ],
+  ],
   layout: { visibility: 'visible' },
   paint: {
     'line-color': [
-      'match',
-      ['get', 'tile_level'],
-      0,
-      '#ff0000',
-      1,
-      '#ff8800',
-      2,
-      '#ffdd00',
-      '#ff00ff',
+      'case',
+      // Check for closed edges first (forward)
+      [
+        'all',
+        ['>', ['coalesce', ['get', 'live_speed:fwd:bp1'], 0], 0],
+        ['==', ['get', 'live_speed:fwd'], 0],
+      ],
+      '#000000', // Black - closed
+
+      // Check for closed edges (backward)
+      [
+        'all',
+        ['>', ['coalesce', ['get', 'live_speed:bwd:b1'], 0], 0],
+        ['==', ['get', 'live_speed:bwd'], 0],
+      ],
+      '#000000', // Black - closed
+
+      // Forward congestion (if forward has live traffic)
+      ['>', ['coalesce', ['get', 'live_speed:fwd:b1'], 0], 0],
+      [
+        'case',
+        ['<=', ['get', 'live_speed:fwd:congestion1'], 24],
+        '#00C853', // Green - free flow
+        ['<=', ['get', 'live_speed:fwd:congestion1'], 45],
+        '#FFEB3B', // Yellow - moderate
+        '#F44336', // Red - heavy congestion
+      ],
+
+      // Backward congestion (fallback)
+      [
+        'case',
+        ['<=', ['get', 'live_speed:bwd:congestion1'], 24],
+        '#00C853', // Green - free flow
+        ['<=', ['get', 'live_speed:bwd:congestion1'], 45],
+        '#FFEB3B', // Yellow - moderate
+        '#F44336', // Red - heavy congestion
+      ],
     ],
     'line-width': [
       'interpolate',
-      ['exponential', 1.5],
+      ['exponential', 0.5],
       ['zoom'],
       12,
-      ['match', ['get', 'tile_level'], 0, 3, 1, 2, 2, 1, 2],
+      ['match', ['get', 'tile_level'], 0, 4, 3, 4, 4, 3, 4],
       14,
       ['match', ['get', 'tile_level'], 0, 4, 1, 3, 2, 2, 3],
       16,
@@ -63,7 +105,7 @@ export const VALHALLA_EDGES_LAYER: LayerSpecification = {
       22,
       ['match', ['get', 'tile_level'], 0, 12, 1, 10, 2, 8, 10],
     ],
-    'line-opacity': 0.8,
+    'line-opacity': 0.9,
   },
 };
 
