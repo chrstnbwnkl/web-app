@@ -17,6 +17,7 @@ export const profileEnum = z.enum([
   'bus',
   'motor_scooter',
   'motorcycle',
+  'train',
 ]);
 
 export type Profile = z.infer<typeof profileEnum>;

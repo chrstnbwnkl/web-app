@@ -42,7 +42,8 @@ export type SettingsProfile =
   | 'pedestrian'
   | 'motor_scooter'
   | 'bicycle'
-  | 'motorcycle';
+  | 'motorcycle'
+  | 'train';
 
 const createSettings = (
   numeric: NumericSetting[],
@@ -1053,6 +1054,8 @@ export const profileSettings: Record<SettingsProfile, SettingsGroup> = {
     [],
     [speedTypes]
   ),
+
+  train: createSettings([], []),
 };
 
 export const generalSettings: Record<SettingsProfile, SettingsGroup> & {
@@ -1108,6 +1111,8 @@ export const generalSettings: Record<SettingsProfile, SettingsGroup> & {
     ],
     [...ignoreFlags, excludeCashOnlyTolls]
   ),
+
+  train: createSettings([], []),
 
   all: {
     boolean: [useGeocoding],

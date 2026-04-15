@@ -5,6 +5,7 @@ import { ReactComponent as TruckSvg } from '@/images/truck.svg';
 import { ReactComponent as BikeSvg } from '@/images/bike.svg';
 import { ReactComponent as PedestrianSvg } from '@/images/pedestrian.svg';
 import { ReactComponent as MotorbikeSvg } from '@/images/motorbike.svg';
+import { ReactComponent as TrainSvg } from '@/images/train.svg';
 import type { Profile } from '@/stores/common-store';
 import {
   Tooltip,
@@ -26,6 +27,7 @@ const iconMap = {
   motor_scooter: <ScooterSvg />,
   bus: <BusSvg />,
   motorcycle: <MotorbikeSvg />,
+  train: <TrainSvg />,
 };
 
 interface ProfilePickerProps {
@@ -56,6 +58,7 @@ export const ProfilePicker = ({
     { value: 'bus', label: 'Bus' },
     { value: 'motor_scooter', label: 'Motor Scooter' },
     { value: 'motorcycle', label: 'Motorcycle' },
+    { value: 'train', label: 'Train' },
   ];
 
   return (
