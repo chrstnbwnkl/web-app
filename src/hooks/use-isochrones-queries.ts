@@ -51,7 +51,7 @@ async function fetchIsochrones() {
 
   const response = await fetch(`${getValhallaUrl()}/isochrone?${params}`, {
     headers: {
-      'Content-Type': 'application/json',
+      // 'Content-Type': 'application/json',
     },
   });
 
