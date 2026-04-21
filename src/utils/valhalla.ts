@@ -178,6 +178,8 @@ export const makeLocations = (waypoints: ActiveWaypoint[]) => {
       lon: waypoint.displaylnglat[0],
       lat: waypoint.displaylnglat[1],
       type: type,
+      radius: 200,
+      rank_candidates: false,
     });
   }
 
